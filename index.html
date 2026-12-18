@@ -78,6 +78,10 @@ body.hascart{padding-bottom:84px}
 #send,#sendm{display:block;width:100%;font-size:18px;padding:14px}
 #sendm{margin-top:8px}
 .btn.ms{background:#2B5FD9}
+.cinfo{display:grid;gap:10px;margin:0 0 14px}
+.cinfo label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.cinfo input,.cinfo textarea{width:100%;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;font-weight:400;resize:vertical}
+.cinfo input:focus-visible,.cinfo textarea:focus-visible{outline:3px solid var(--ms);outline-offset:2px}
 #mtxt{width:100%;margin:6px 0;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;resize:vertical}
 #mcopy{display:block;width:100%;flex:none}
 .note{color:var(--muted);font-size:15px;margin:10px 0 0}
@@ -221,6 +225,19 @@ footer{padding:32px 0 40px;color:var(--muted);font-size:15px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);z-index:40;bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
 #toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
+@media (min-width:561px){
+.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.card{padding:14px}
+.card.isnew{padding:13px}
+.card.rel{padding:10px}
+.pic{aspect-ratio:1/1;margin-bottom:4px}
+.name{font-size:18px}
+.brand{font-size:14px}
+.price{font-size:22px;margin:4px 0 8px}
+.card .chips{gap:4px;margin:6px 0}
+.card .chip .cp{font-size:13px}
+.card .btn{padding:9px 8px}
+}
 </style>
 </head>
 <body>
@@ -245,8 +262,6 @@ footer{padding:32px 0 40px;color:var(--muted);font-size:15px}
   <section id="best" data-v="home"><div class="sh"><h2 data-i18n="bestH"></h2><span class="sub" data-i18n="bestS"></span></div><div class="hrow" id="bestRow"></div></section>
   <section id="des" data-v="home"><div class="sh"><h2 data-i18n="desH"></h2><span class="sub" data-i18n="desS"></span></div><div class="hrow" id="desRow"></div></section>
 
-  <section id="vote" data-v="home"><div class="sh"><h2 data-i18n="voteH"></h2><span class="sub" data-i18n="voteS"></span></div>
-    <div class="sug"><b data-i18n="sugH"></b><div class="sugrow"><input id="sugIn" type="text" maxlength="120"><a id="sugGo" class="btn wa" target="_blank" rel="noopener" data-i18n="sugBtn"></a></div><p class="note" data-i18n="voteN"></p></div></section>
   <h2 id="all" data-v="home" data-i18n="perfumes"></h2>
   <div class="grid" id="grid" data-v="home"></div>
   <p id="none" class="sub" hidden data-v="home" data-i18n="none"></p>
@@ -294,6 +309,12 @@ footer{padding:32px 0 40px;color:var(--muted);font-size:15px}
   <div class="tot"><span data-i18n="cntL"></span><strong id="tc"></strong></div>
   <p class="bk" id="bk"></p>
   <div class="tot"><span data-i18n="total"></span><strong id="tv"></strong></div>
+  <div class="cinfo">
+    <p class="note" data-i18n="infoH"></p>
+    <label><span data-i18n="nameL"></span><input id="cName" type="text" maxlength="80" autocomplete="name"></label>
+    <label><span data-i18n="addrL"></span><textarea id="cAddr" rows="2" maxlength="250" autocomplete="street-address"></textarea></label>
+    <label><span data-i18n="phoneL"></span><input id="cPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel"></label>
+  </div>
   <p class="note" data-i18n="chooseH"></p>
   <a id="send" class="btn wa" target="_blank" rel="noopener" data-i18n="send"></a>
   <a id="sendm" class="btn ms" target="_blank" rel="noopener" data-i18n="sendM"></a>
@@ -381,8 +402,8 @@ var PERFUMES = [
 // ==================================
 
 var T = {
-  bn:{tag:"পারফিউম ডিকান্ট",h1:"ছোট বোতলে বড় ঘ্রাণ",lead:"ফুল বোতল কেনার আগে ট্রাই করুন। 3ml থেকে 30ml পর্যন্ত যেকোনো সাইজ বেছে নিন।",hint:"সাইজ বদলালে নিচের সব দাম বদলে যাবে।",perfumes:"সব পারফিউম",eyebrow:"ডিকান্ট পারফিউম · 3ml থেকে 30ml",cta:"নতুন কালেকশন দেখুন",pickH:"বোতলের সাইজ বেছে নিন",newH:"নতুন সংযোজন",newS:"সদ্য যোগ হয়েছে",bestH:"বেস্ট সেলিং",bestS:"এখন সবচেয়ে বেশি বিক্রি হচ্ছে",new:"নতুন",desH:"সেরা ডিজাইনার পারফিউম",desS:"নামকরা ডিজাইনার ব্র্যান্ডের জনপ্রিয় ঘ্রাণ",premN:"প্রিমিয়াম বোতলে অতিরিক্ত ৪০–৫০ টাকা লাগবে।",mBot:"ডিকান্ট বোতল",btH:"ডিকান্ট বোতল",btP:"আপনার পারফিউম নিচের সাইজের ছোট স্প্রে বোতলে আসে।",btSoon:"আমাদের বোতলের আসল ছবি শীঘ্রই যোগ হবে।",chooseH:"কীভাবে অর্ডার কনফার্ম করবেন?",sendM:"Messenger-এ অর্ডার কনফার্ম করুন",mHint:"Messenger খুলবে। অর্ডারের লেখাটা কপি হয়েছে, চ্যাটে পেস্ট করে পাঠান। কপি না হলে নিচের বাটনে চাপুন।",copy:"অর্ডার কপি করুন",copied:"অর্ডার কপি হয়েছে, Messenger-এ পেস্ট করুন",relH:"নতুন রিলিজ",relS:"এইমাত্র এসেছে",bySize:"সাইজ অনুযায়ী",mHome:"হোম",mDel:"ডেলিভারি পলিসি",mAbout:"আমাদের সম্পর্কে",mPick:"পিক-আপ পয়েন্ট",aboutH:"Scentelier সম্পর্কে",aboutP:"Scentelier একটা পারফিউম ডিকান্টের শপ। আমরা বড় বোতল থেকে 3, 5, 10, 15 ও 30ml-এর ছোট বোতলে পারফিউম ভরে দিই, যাতে আপনি কেনার আগে ঘ্রাণটা ব্যবহার করে দেখতে পারেন।",pkH:"পিক-আপ পয়েন্ট",pk1:"শাহজাহানপুর আমতলা মসজিদ",pk2:"বাংলামোটর মোড়",pkN:"অথবা এর আশপাশের এলাকা।",demH:"চাহিদার হিসাব",demS:"কাস্টমাররা পরের স্টকে কোনটা চান",ppl:"জন ভোট দিয়েছেন",thanks:"ভোট দেওয়ার জন্য ধন্যবাদ! 🙏",mine:"আপনার ভোট",sendN:"আপনার ভোট আমাদের কাছে পৌঁছাতে নিচের বাটনে চাপুন।",sendV:"WhatsApp-এ ভোটটা পাঠান",ownN:"মালিকের ভিউ: এই শতাংশ শুধু আপনি দেখছেন, কাস্টমাররা দেখে না",goalH:"আমাদের লক্ষ্য",goalP:"আমাদের লক্ষ্য বেশি লাভ করা নয়। বরং বাজেটের মধ্যে সবাইকে পারফিউম শুঁকে দেখার সুযোগ করে দেওয়া, আর সবার সাথে কথা বলে একটা ভালো কমিউনিটি গড়ে তোলা।",oos:"স্টক আউট",none:"কোনো পারফিউম পাওয়া যায়নি",cntL:"মোট ডিকান্ট",unit:" টি",voteH:"পরের স্টকে কোনটা আনা উচিত?",voteS:"আপনার পছন্দের পারফিউমের নাম আমাদের জানান",voteBtn:"ভোট দিন",votes:"ভোট",sugH:"আপনার সাজেশন লিখুন",sugPh:"যে পারফিউমটা আনা উচিত মনে করেন, তার নাম লিখুন",sugBtn:"সাজেশন পাঠান",voteN:"পাঠাতে চাপলে WhatsApp খুলবে। মেসেজটা সেখান থেকে পাঠালেই সাজেশন আমাদের কাছে পৌঁছাবে।",decH:"ডিকান্ট কী, আর কেন?",decP:"ডিকান্ট মানে বড় বোতলের পারফিউম থেকে অল্প পরিমাণ ছোট স্প্রে বোতলে ভরে দেওয়া। এতে পুরো বোতল না কিনেও পছন্দের ঘ্রাণটা ব্যবহার করে দেখা যায়।",w1h:"আগে ট্রাই করুন",w1p:"ফুল বোতলের টাকা দেওয়ার আগে ঘ্রাণটা নিজের ত্বকে পরখ করে নিন।",w2h:"কম খরচে",w2p:"অল্প টাকায় অনেকগুলো ঘ্রাণ চিনতে পারবেন।",w3h:"সাথে রাখা সহজ",w3p:"ছোট বোতল ব্যাগে বা পকেটে নিয়ে ঘোরা সহজ।",w4h:"ঝুঁকি কম",w4p:"পছন্দ না হলে বড় অঙ্কের টাকা আটকে থাকে না।",howD:"কীভাবে করা হয়:",howP:"আপনার বেছে নেওয়া সাইজ (3, 5, 10, 15 বা 30ml) অনুযায়ী বড় বোতল থেকে পরিমাণ মেপে নিয়ে পরিষ্কার ছোট স্প্রে বোতলে ভরে প্যাক করে পাঠানো হয়।",polH:"ডেলিভারি ও পলিসি",d3h:"রিটার্ন পলিসি",d3p:"রিটার্ন করতে চাইলে ডেলিভারি চার্জ দিতে হবে। তবে স্প্রে করে ব্যবহার করা পারফিউম রিটার্ন করা যাবে না।",d1h:"ঢাকার ভেতরে",d1v:"৭০ টাকা",d1p:"ডেলিভারি চার্জ",d2h:"ঢাকার বাইরে",d2v:"১২০ টাকা",d2p:"ডেলিভারি চার্জ",polN:"ঢাকার বাইরের অর্ডারে ডেলিভারি চার্জ অগ্রিম নেওয়া হয়। সব অর্ডার WhatsApp বা Messenger-এ কনফার্ম করা হয়।",search:"পারফিউম বা ব্র্যান্ড খুঁজুন",sizeLabel:"বোতলের সাইজ",howH:"অর্ডার কীভাবে করবেন",s1:"পছন্দের পারফিউম আর সাইজ বেছে নিন।",s2:"কার্টে যোগ করুন, তারপর কার্ট থেকে WhatsApp বা Messenger-এ পাঠান।",s3:"আমরা মেসেজে অর্ডার কনফার্ম করব, তারপর ডেলিভারি।",add:"কার্টে যোগ করুন",added:"কার্টে যোগ হয়েছে",cartH:"আপনার কার্ট",view:"কার্ট দেখুন",items:"টি আইটেম",total:"মোট",send:"WhatsApp-এ অর্ডার কনফার্ম করুন",note:"অর্ডার আমাদের WhatsApp বা Messenger-এ চলে যাবে, সেখানেই আমরা কনফার্ম করব। ডেলিভারি চার্জ আলাদা (ঢাকার ভেতরে ৭০, বাইরে ১২০ টাকা)।",dec:"কমান",inc:"বাড়ান"},
-  en:{tag:"Perfume Decants",h1:"Big scents, small bottles",lead:"Try before you buy the full bottle. Choose any size from 3ml to 30ml.",hint:"Prices below update when you change the size.",perfumes:"All perfumes",eyebrow:"Perfume decants · 3ml to 30ml",cta:"See new arrivals",pickH:"Choose your bottle size",newH:"New Additions",newS:"Just added",bestH:"Best Selling",bestS:"Customer favourites right now",new:"NEW",desH:"Best Designers",desS:"Popular fragrances from well-known designer brands",premN:"Premium bottle costs an extra ৳40–50.",mBot:"Decant bottles",btH:"Decant bottles",btP:"Your perfume comes in small spray bottles in these sizes.",btSoon:"Photos of our actual bottles are coming soon.",chooseH:"How would you like to confirm your order?",sendM:"Confirm order on Messenger",mHint:"Messenger will open. Your order text has been copied — paste it in the chat and send. If it didn’t copy, tap the button below.",copy:"Copy order",copied:"Order copied — paste it in Messenger",relH:"New Release",relS:"Just arrived",bySize:"By size",mHome:"Home",mDel:"Delivery policy",mAbout:"About",mPick:"Pick-up points",aboutH:"About Scentelier",aboutP:"Scentelier is a perfume decant shop. We pour fragrances from full-size bottles into small 3, 5, 10, 15 and 30ml bottles, so you can try a scent before committing to a full bottle.",pkH:"Pick-up points",pk1:"Shahjahanpur Amtola Masjid",pk2:"Banglamotor Mor",pkN:"Or somewhere nearby.",demH:"Demand so far",demS:"What customers want in the next stock",ppl:"people voted",thanks:"Thank you for voting! 🙏",mine:"Your vote",sendN:"To make sure your vote reaches us, tap the button below.",sendV:"Send my vote on WhatsApp",ownN:"Owner view: only you can see these percentages, customers can’t",goalH:"Our goal",goalP:"Our goal isn’t to make more profit. It’s to let everyone sniff and try perfumes within their budget, and to talk with everyone and build a better community.",oos:"Out of stock",none:"No perfume found",cntL:"Total decants",unit:" pcs",voteH:"What should we stock next?",voteS:"Tell us which perfume you’d like to see",voteBtn:"Vote",votes:"votes",sugH:"Write your suggestion",sugPh:"Name the perfume you think we should bring",sugBtn:"Send suggestion",voteN:"Tapping send opens WhatsApp. Your suggestion reaches us once you send the message there.",decH:"What is a decant, and why?",decP:"A decant is a small amount of perfume poured from a full-size bottle into a small spray bottle. You can wear a fragrance you like without buying the whole bottle.",w1h:"Try before you buy",w1p:"Test the scent on your skin before paying for a full bottle.",w2h:"Lower cost",w2p:"Get to know many fragrances for a small amount.",w3h:"Easy to carry",w3p:"A small bottle fits easily in a bag or pocket.",w4h:"Less risk",w4p:"If you don’t love it, you haven’t tied up a lot of money.",howD:"How it’s done:",howP:"Based on the size you choose (3, 5, 10, 15 or 30ml), we measure the amount from the full bottle, fill a clean small spray bottle, pack it and send it to you.",polH:"Delivery & policy",d3h:"Return policy",d3p:"To return an item, the delivery charge must be paid. A perfume that has been sprayed or used cannot be returned.",d1h:"Inside Dhaka",d1v:"70 BDT",d1p:"Delivery charge",d2h:"Outside Dhaka",d2v:"120 BDT",d2p:"Delivery charge",polN:"For orders outside Dhaka, the delivery charge is taken in advance. All orders are confirmed on WhatsApp or Messenger.",search:"Search perfume or brand",sizeLabel:"Bottle size",howH:"How to order",s1:"Pick your perfume and size.",s2:"Add to cart, then send it on WhatsApp or Messenger.",s3:"We confirm your order by message, then deliver.",add:"Add to cart",added:"Added to cart",cartH:"Your cart",view:"View cart",items:" items",total:"Total",send:"Confirm order on WhatsApp",note:"Your order goes to us on WhatsApp or Messenger, and we’ll confirm it there. Delivery charge is extra (70 BDT inside Dhaka, 120 BDT outside).",dec:"Decrease",inc:"Increase"}
+  bn:{tag:"পারফিউম ডিকান্ট",h1:"ছোট বোতলে বড় ঘ্রাণ",lead:"ফুল বোতল কেনার আগে ট্রাই করুন। 3ml থেকে 30ml পর্যন্ত যেকোনো সাইজ বেছে নিন।",hint:"সাইজ বদলালে নিচের সব দাম বদলে যাবে।",perfumes:"সব পারফিউম",eyebrow:"ডিকান্ট পারফিউম · 3ml থেকে 30ml",cta:"নতুন কালেকশন দেখুন",pickH:"বোতলের সাইজ বেছে নিন",newH:"নতুন সংযোজন",newS:"সদ্য যোগ হয়েছে",bestH:"বেস্ট সেলিং",bestS:"এখন সবচেয়ে বেশি বিক্রি হচ্ছে",new:"নতুন",desH:"সেরা ডিজাইনার পারফিউম",desS:"নামকরা ডিজাইনার ব্র্যান্ডের জনপ্রিয় ঘ্রাণ",premN:"প্রিমিয়াম বোতলে অতিরিক্ত ৪০–৫০ টাকা লাগবে।",mBot:"ডিকান্ট বোতল",btH:"ডিকান্ট বোতল",btP:"আপনার পারফিউম নিচের সাইজের ছোট স্প্রে বোতলে আসে।",btSoon:"আমাদের বোতলের আসল ছবি শীঘ্রই যোগ হবে।",chooseH:"কীভাবে অর্ডার কনফার্ম করবেন?",infoH:"নাম, ঠিকানা ও নম্বর দিলে অর্ডার দ্রুত কনফার্ম করা যাবে (ঐচ্ছিক)।",nameL:"নাম",addrL:"ঠিকানা",phoneL:"মোবাইল নম্বর",sendM:"Messenger-এ অর্ডার কনফার্ম করুন",mHint:"Messenger খুলবে। অর্ডারের লেখাটা কপি হয়েছে, চ্যাটে পেস্ট করে পাঠান। কপি না হলে নিচের বাটনে চাপুন।",copy:"অর্ডার কপি করুন",copied:"অর্ডার কপি হয়েছে, Messenger-এ পেস্ট করুন",relH:"নতুন রিলিজ",relS:"এইমাত্র এসেছে",bySize:"সাইজ অনুযায়ী",mHome:"হোম",mDel:"ডেলিভারি পলিসি",mAbout:"আমাদের সম্পর্কে",mPick:"পিক-আপ পয়েন্ট",aboutH:"Scentelier সম্পর্কে",aboutP:"Scentelier একটা পারফিউম ডিকান্টের শপ। আমরা বড় বোতল থেকে 3, 5, 10, 15 ও 30ml-এর ছোট বোতলে পারফিউম ভরে দিই, যাতে আপনি কেনার আগে ঘ্রাণটা ব্যবহার করে দেখতে পারেন।",pkH:"পিক-আপ পয়েন্ট",pk1:"শাহজাহানপুর আমতলা মসজিদ",pk2:"বাংলামোটর মোড়",pkN:"অথবা এর আশপাশের এলাকা।",demH:"চাহিদার হিসাব",demS:"কাস্টমাররা পরের স্টকে কোনটা চান",ppl:"জন ভোট দিয়েছেন",thanks:"ভোট দেওয়ার জন্য ধন্যবাদ! 🙏",mine:"আপনার ভোট",sendN:"আপনার ভোট আমাদের কাছে পৌঁছাতে নিচের বাটনে চাপুন।",sendV:"WhatsApp-এ ভোটটা পাঠান",ownN:"মালিকের ভিউ: এই শতাংশ শুধু আপনি দেখছেন, কাস্টমাররা দেখে না",goalH:"আমাদের লক্ষ্য",goalP:"আমাদের লক্ষ্য বেশি লাভ করা নয়। বরং বাজেটের মধ্যে সবাইকে পারফিউম শুঁকে দেখার সুযোগ করে দেওয়া, আর সবার সাথে কথা বলে একটা ভালো কমিউনিটি গড়ে তোলা।",oos:"স্টক আউট",none:"কোনো পারফিউম পাওয়া যায়নি",cntL:"মোট ডিকান্ট",unit:" টি",voteH:"পরের স্টকে কোনটা আনা উচিত?",voteS:"আপনার পছন্দের পারফিউমের নাম আমাদের জানান",voteBtn:"ভোট দিন",votes:"ভোট",sugH:"আপনার সাজেশন লিখুন",sugPh:"যে পারফিউমটা আনা উচিত মনে করেন, তার নাম লিখুন",sugBtn:"সাজেশন পাঠান",voteN:"পাঠাতে চাপলে WhatsApp খুলবে। মেসেজটা সেখান থেকে পাঠালেই সাজেশন আমাদের কাছে পৌঁছাবে।",decH:"ডিকান্ট কী, আর কেন?",decP:"ডিকান্ট মানে বড় বোতলের পারফিউম থেকে অল্প পরিমাণ ছোট স্প্রে বোতলে ভরে দেওয়া। এতে পুরো বোতল না কিনেও পছন্দের ঘ্রাণটা ব্যবহার করে দেখা যায়।",w1h:"আগে ট্রাই করুন",w1p:"ফুল বোতলের টাকা দেওয়ার আগে ঘ্রাণটা নিজের ত্বকে পরখ করে নিন।",w2h:"কম খরচে",w2p:"অল্প টাকায় অনেকগুলো ঘ্রাণ চিনতে পারবেন।",w3h:"সাথে রাখা সহজ",w3p:"ছোট বোতল ব্যাগে বা পকেটে নিয়ে ঘোরা সহজ।",w4h:"ঝুঁকি কম",w4p:"পছন্দ না হলে বড় অঙ্কের টাকা আটকে থাকে না।",howD:"কীভাবে করা হয়:",howP:"আপনার বেছে নেওয়া সাইজ (3, 5, 10, 15 বা 30ml) অনুযায়ী বড় বোতল থেকে পরিমাণ মেপে নিয়ে পরিষ্কার ছোট স্প্রে বোতলে ভরে প্যাক করে পাঠানো হয়।",polH:"ডেলিভারি ও পলিসি",d3h:"রিটার্ন পলিসি",d3p:"রিটার্ন করতে চাইলে ডেলিভারি চার্জ দিতে হবে। তবে স্প্রে করে ব্যবহার করা পারফিউম রিটার্ন করা যাবে না।",d1h:"ঢাকার ভেতরে",d1v:"৭০ টাকা",d1p:"ডেলিভারি চার্জ",d2h:"ঢাকার বাইরে",d2v:"১২০ টাকা",d2p:"ডেলিভারি চার্জ",polN:"ঢাকার বাইরের অর্ডারে ডেলিভারি চার্জ অগ্রিম নেওয়া হয়। সব অর্ডার WhatsApp বা Messenger-এ কনফার্ম করা হয়।",search:"পারফিউম বা ব্র্যান্ড খুঁজুন",sizeLabel:"বোতলের সাইজ",howH:"অর্ডার কীভাবে করবেন",s1:"পছন্দের পারফিউম আর সাইজ বেছে নিন।",s2:"কার্টে যোগ করুন, তারপর কার্ট থেকে WhatsApp বা Messenger-এ পাঠান।",s3:"আমরা মেসেজে অর্ডার কনফার্ম করব, তারপর ডেলিভারি।",add:"কার্টে যোগ করুন",added:"কার্টে যোগ হয়েছে",cartH:"আপনার কার্ট",view:"কার্ট দেখুন",items:"টি আইটেম",total:"মোট",send:"WhatsApp-এ অর্ডার কনফার্ম করুন",note:"অর্ডার আমাদের WhatsApp বা Messenger-এ চলে যাবে, সেখানেই আমরা কনফার্ম করব। ডেলিভারি চার্জ আলাদা (ঢাকার ভেতরে ৭০, বাইরে ১২০ টাকা)।",dec:"কমান",inc:"বাড়ান"},
+  en:{tag:"Perfume Decants",h1:"Big scents, small bottles",lead:"Try before you buy the full bottle. Choose any size from 3ml to 30ml.",hint:"Prices below update when you change the size.",perfumes:"All perfumes",eyebrow:"Perfume decants · 3ml to 30ml",cta:"See new arrivals",pickH:"Choose your bottle size",newH:"New Additions",newS:"Just added",bestH:"Best Selling",bestS:"Customer favourites right now",new:"NEW",desH:"Best Designers",desS:"Popular fragrances from well-known designer brands",premN:"Premium bottle costs an extra ৳40–50.",mBot:"Decant bottles",btH:"Decant bottles",btP:"Your perfume comes in small spray bottles in these sizes.",btSoon:"Photos of our actual bottles are coming soon.",chooseH:"How would you like to confirm your order?",infoH:"Add your name, address and phone for faster confirmation (optional).",nameL:"Name",addrL:"Address",phoneL:"Phone number",sendM:"Confirm order on Messenger",mHint:"Messenger will open. Your order text has been copied — paste it in the chat and send. If it didn’t copy, tap the button below.",copy:"Copy order",copied:"Order copied — paste it in Messenger",relH:"New Release",relS:"Just arrived",bySize:"By size",mHome:"Home",mDel:"Delivery policy",mAbout:"About",mPick:"Pick-up points",aboutH:"About Scentelier",aboutP:"Scentelier is a perfume decant shop. We pour fragrances from full-size bottles into small 3, 5, 10, 15 and 30ml bottles, so you can try a scent before committing to a full bottle.",pkH:"Pick-up points",pk1:"Shahjahanpur Amtola Masjid",pk2:"Banglamotor Mor",pkN:"Or somewhere nearby.",demH:"Demand so far",demS:"What customers want in the next stock",ppl:"people voted",thanks:"Thank you for voting! 🙏",mine:"Your vote",sendN:"To make sure your vote reaches us, tap the button below.",sendV:"Send my vote on WhatsApp",ownN:"Owner view: only you can see these percentages, customers can’t",goalH:"Our goal",goalP:"Our goal isn’t to make more profit. It’s to let everyone sniff and try perfumes within their budget, and to talk with everyone and build a better community.",oos:"Out of stock",none:"No perfume found",cntL:"Total decants",unit:" pcs",voteH:"What should we stock next?",voteS:"Tell us which perfume you’d like to see",voteBtn:"Vote",votes:"votes",sugH:"Write your suggestion",sugPh:"Name the perfume you think we should bring",sugBtn:"Send suggestion",voteN:"Tapping send opens WhatsApp. Your suggestion reaches us once you send the message there.",decH:"What is a decant, and why?",decP:"A decant is a small amount of perfume poured from a full-size bottle into a small spray bottle. You can wear a fragrance you like without buying the whole bottle.",w1h:"Try before you buy",w1p:"Test the scent on your skin before paying for a full bottle.",w2h:"Lower cost",w2p:"Get to know many fragrances for a small amount.",w3h:"Easy to carry",w3p:"A small bottle fits easily in a bag or pocket.",w4h:"Less risk",w4p:"If you don’t love it, you haven’t tied up a lot of money.",howD:"How it’s done:",howP:"Based on the size you choose (3, 5, 10, 15 or 30ml), we measure the amount from the full bottle, fill a clean small spray bottle, pack it and send it to you.",polH:"Delivery & policy",d3h:"Return policy",d3p:"To return an item, the delivery charge must be paid. A perfume that has been sprayed or used cannot be returned.",d1h:"Inside Dhaka",d1v:"70 BDT",d1p:"Delivery charge",d2h:"Outside Dhaka",d2v:"120 BDT",d2p:"Delivery charge",polN:"For orders outside Dhaka, the delivery charge is taken in advance. All orders are confirmed on WhatsApp or Messenger.",search:"Search perfume or brand",sizeLabel:"Bottle size",howH:"How to order",s1:"Pick your perfume and size.",s2:"Add to cart, then send it on WhatsApp or Messenger.",s3:"We confirm your order by message, then deliver.",add:"Add to cart",added:"Added to cart",cartH:"Your cart",view:"View cart",items:" items",total:"Total",send:"Confirm order on WhatsApp",note:"Your order goes to us on WhatsApp or Messenger, and we’ll confirm it there. Delivery charge is extra (70 BDT inside Dhaka, 120 BDT outside).",dec:"Decrease",inc:"Increase"}
 };
 var lang = "en";
 try{ var sv = localStorage.getItem("lang"); if(sv === "en" || sv === "bn") lang = sv; }catch(e){}
@@ -444,12 +465,6 @@ function fillRow(id, names, badgeFn){
   names.forEach(function(n, k){ var p = byName(n); if(p) el.appendChild(makeCard(p, badgeFn(k))); });
 }
 function waLink(txt){ return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(txt); }
-function updateSug(){
-  var inp = document.getElementById("sugIn"), v = inp.value.trim();
-  inp.placeholder = t("sugPh"); inp.setAttribute("aria-label", t("sugPh"));
-  document.getElementById("sugGo").href = waLink((lang === "bn" ? "আসসালামু আলাইকুম, আমার সাজেশন, পরবর্তীতে স্টকে আনুন: " : "Hello, my suggestion for the next stock: ") + v);
-}
-document.getElementById("sugIn").oninput = updateSug;
 function filterGrid(){
   var n = 0;
   Array.prototype.forEach.call(grid.querySelectorAll(".card"), function(c){ var ok = c.getAttribute("data-k").indexOf(q) > -1; c.hidden = !ok; if(ok) n++; });
@@ -471,7 +486,7 @@ function applyLang(){
   var qi = document.getElementById("q");
   qi.placeholder = t("search"); qi.setAttribute("aria-label", t("search"));
   document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false"); });
-  renderGrid(); renderCart(); updateSug(); applyView(); updateAds(); renderBottles();
+  renderGrid(); renderCart(); applyView(); updateAds(); renderBottles();
 }
 document.querySelectorAll(".lang button").forEach(function(b){
   b.onclick = function(){ lang = b.getAttribute("data-lang"); try{ localStorage.setItem("lang", lang); }catch(e){} applyLang(); };
@@ -496,6 +511,16 @@ function addItem(p, sz){
 }
 function sizeBreak(bd, f){ return SIZES.filter(function(m){ return bd[m]; }).map(function(m){ return m + "ml × " + f(bd[m]); }).join(", "); }
 function cartMsg(){
+  var base = cartMsg0(), bn = lang === "bn";
+  var nm = (document.getElementById("cName").value || "").trim(),
+      ad = (document.getElementById("cAddr").value || "").trim().replace(/\s*\n\s*/g, ", "),
+      ph = (document.getElementById("cPhone").value || "").trim(), x = [];
+  if(nm) x.push((bn ? "নাম: " : "Name: ") + nm);
+  if(ad) x.push((bn ? "ঠিকানা: " : "Address: ") + ad);
+  if(ph) x.push((bn ? "মোবাইল: " : "Phone: ") + ph);
+  return x.length ? base + "\n\n" + x.join("\n") : base;
+}
+function cartMsg0(){
   var tot = 0, cnt = 0, lines = [], bd = {}, bn = lang === "bn";
   cart.forEach(function(c, i){
     var p = byName(c.n), l = lineP(c) * c.q; tot += l; cnt += c.q; bd[c.s] = (bd[c.s] || 0) + c.q;
@@ -557,6 +582,20 @@ document.getElementById("mcopy").onclick = function(){
   try{ document.execCommand("copy"); }catch(e){}
   show(t("copied"));
 };
+function updateSend(){
+  var m = cartMsg();
+  document.getElementById("send").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(m);
+  document.getElementById("mtxt").value = m;
+}
+["cName","cAddr","cPhone"].forEach(function(id){
+  var el = document.getElementById(id);
+  try{ var v = localStorage.getItem("ci_" + id); if(v) el.value = v; }catch(e){}
+  el.addEventListener("input", function(){
+    try{ localStorage.setItem("ci_" + id, el.value); }catch(e){}
+    updateSend();
+  });
+});
+updateSend();
 document.getElementById("open").onclick = function(){ sheet.hidden = false; document.getElementById("close").focus(); };
 document.getElementById("close").onclick = function(){ sheet.hidden = true; };
 sheet.onclick = function(e){ if(e.target === sheet) sheet.hidden = true; };
